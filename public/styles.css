@@ -109,7 +109,7 @@ button:hover {
   color: var(--danger);
 }
 
-#artist-output {
+#artist-output, #album-output, #song-output {
   margin-top: 12px;
   padding: 10px;
   border-radius: 8px;

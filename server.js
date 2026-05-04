@@ -117,6 +117,15 @@ app.post("/api/artists",  (req, res) => {
   });
 });
 
+// MODIFICAR ARTISTA
+app.post("/api/UpdateArtist", (req, res) => {
+  const { id, name } = req.body;
+  db.run("UPDATE artists SET name = ? WHERE id = ?", [name, id], (error) => {
+    if (error) return res.status(500).send(`Error: ${error.message}`);
+    res.status(200).send(`Artista actualitzat correctament.`);
+  });
+});
+
 // ELIMINAR ARTISTA 
 app.post("/api/DeleteArtist", (req, res) => {
   const name = req.body.data;
@@ -144,6 +153,15 @@ app.post("/api/AddAlbum", (req, res) => {
   });
 });
 
+// ELIMINAR ALBUM
+app.post("/api/DeleteAlbum", (req, res) => {
+  const name = req.body.data;
+  db.run("DELETE FROM albums WHERE name = ?", [name], function(error) {
+    if (error) return res.status(500).send(`Error: ${error.message}`);
+    res.status(200).send(`Àlbum eliminat: ${name}`);
+  });
+});
+
 // AFEGIR CANÇÓ
 app.post("/api/AddSong", (req, res) => {
   const { name, id_album } = req.body;
@@ -153,6 +171,14 @@ app.post("/api/AddSong", (req, res) => {
   });
 });
 
+// ELIMINAR CANÇO
+app.post("/api/DeleteSong", (req, res) => {
+  const name = req.body.data;
+  db.run("DELETE FROM songs WHERE name = ?", [name], function(error) {
+    if (error) return res.status(500).send(`Error: ${error.message}`);
+    res.status(200).send(`Cançó eliminada: ${name}`);
+  });
+});
 
 app.listen(PORT, () => {
   console.log(`Servidor a http://localhost:${PORT}`);
